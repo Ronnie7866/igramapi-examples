@@ -1,0 +1,7 @@
+{
+  "name": "igramapi-examples",
+  "private": true,
+  "type": "module",
+  "description": "Node.js examples for the IGramAPI Instagram, TikTok and Facebook data API",
+  "engines": { "node": ">=18" }
+}
