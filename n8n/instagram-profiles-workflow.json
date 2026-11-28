@@ -1,0 +1,68 @@
+{
+  "name": "IGramAPI: Instagram profiles to a table",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f3c9a10-0001-4a5b-9c1d-000000000001",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Usernames to look up. Each one costs 1 credit.\nreturn ['natgeo', 'nasa', 'instagram'].map((username) => ({ json: { username } }));"
+      },
+      "id": "6f3c9a10-0002-4a5b-9c1d-000000000002",
+      "name": "Usernames",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.igramapi.com/v1/profiles/{{ $json.username }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "batching": { "batch": { "batchSize": 1, "batchInterval": 2500 } }
+        }
+      },
+      "id": "6f3c9a10-0003-4a5b-9c1d-000000000003",
+      "name": "IGramAPI profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "credentials": {
+        "httpHeaderAuth": { "id": "", "name": "IGramAPI key" }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "username", "value": "={{ $json.profile.username }}", "type": "string" },
+            { "id": "a2", "name": "followers", "value": "={{ $json.profile.followers }}", "type": "number" },
+            { "id": "a3", "name": "following", "value": "={{ $json.profile.following }}", "type": "number" },
+            { "id": "a4", "name": "posts", "value": "={{ $json.profile.posts_count }}", "type": "number" },
+            { "id": "a5", "name": "verified", "value": "={{ $json.profile.is_verified }}", "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6f3c9a10-0004-4a5b-9c1d-000000000004",
+      "name": "Keep the columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [660, 0]
+    }
+  ],
+  "connections": {
+    "Run manually": { "main": [[{ "node": "Usernames", "type": "main", "index": 0 }]] },
+    "Usernames": { "main": [[{ "node": "IGramAPI profile", "type": "main", "index": 0 }]] },
+    "IGramAPI profile": { "main": [[{ "node": "Keep the columns", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

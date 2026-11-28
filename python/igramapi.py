@@ -16,7 +16,7 @@ def _key() -> str:
 
 
 def get(path: str, **params) -> dict:
-    """GET an endpoint and return the JSON body. Raises on errors, which are never charged."""
+    """GET an endpoint and return the JSON body. Raises on errors. Errors on our side (5xx) and invalid requests (400, 422) are refunded; a 404 or private-account result is a completed lookup and costs its credits."""
     response = requests.get(
         BASE_URL + path,
         params={k: v for k, v in params.items() if v is not None},

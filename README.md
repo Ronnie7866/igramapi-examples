@@ -18,6 +18,7 @@ export IGRAMAPI_KEY=your_key      # Windows PowerShell: $env:IGRAMAPI_KEY="your_
 | [All posts of a profile](https://igramapi.com/instagram-posts-api/) | [posts.py](python/instagram/posts.py) | | `GET /v1/profiles/{username}/posts` | 1 per page |
 | [Hashtag top posts](https://igramapi.com/instagram-hashtag-api/) | [hashtag.py](python/instagram/hashtag.py) | [hashtag.mjs](node/instagram/hashtag.mjs) | `GET /v1/hashtags/{tag}` | 2 per page |
 | [Comments to CSV](https://igramapi.com/instagram-comments-api/) | [comments.py](python/instagram/comments.py) | [comments.mjs](node/instagram/comments.mjs) | `GET /v1/media/{shortcode}/comments` | 2 per page |
+| [Compare profiles side by side](https://igramapi.com/instagram-profile-api/) | [compare_profiles.py](python/instagram/compare_profiles.py) | | `GET /v1/profiles/{username}` | 1 per profile |
 
 Prices: [Instagram API pricing](https://igramapi.com/instagram-api-pricing/). Moving from instagrapi? See the [instagrapi alternative](https://igramapi.com/compare/instagrapi-alternative/).
 
@@ -40,6 +41,11 @@ Prices: [TikTok API pricing](https://igramapi.com/tiktok-api-pricing/).
 
 Prices: [Facebook API pricing](https://igramapi.com/facebook-api-pricing/).
 
+## No-code: n8n
+
+[n8n/](n8n/) has an importable workflow that looks up Instagram profiles into a table. The key stays in an n8n
+credential, never in the workflow file.
+
 ## Running
 
 ```bash
@@ -50,7 +56,7 @@ cd php && php instagram_profile.php natgeo
 
 More: [cURL one-liners](curl.md) · [Documentation](https://igramapi.com/docs/) · [Interactive API reference](https://api.igramapi.com/docs) · [OpenAPI spec](https://api.igramapi.com/openapi.json)
 
-Errors on our side and invalid requests are never charged. Only public data is returned; use it lawfully and in line
+Errors on our side and invalid requests are refunded automatically; a lookup that finds nothing (404) or a private account still costs its credits. Only public data is returned; use it lawfully and in line
 with each platform's terms. IGramAPI is independent and not affiliated with Instagram, Meta, TikTok or ByteDance.
 
 License: MIT
